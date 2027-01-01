@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كريم اكس — بوت واتساب شخصي</title>
+<meta name="description" content="بوت واتساب شخصي بأوامر عربية: ذكاء اصطناعي، صور، ألعاب، معلومات وأدوات. مجاني وشغال ٢٤ ساعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070f; --bg2:#0a1020; --card:#0d1526; --line:#1b2740;
+    --txt:#eaf0fb; --mut:#8fa2c2; --gold:#f5c451; --green:#22c55e; --violet:#7c5cff;
+    --glow:0 0 0 1px rgba(245,196,81,.18), 0 18px 50px -20px rgba(124,92,255,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--line)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+  nav .links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+  nav .links a:hover{color:var(--txt)}
+  @media(max-width:760px){nav .links{display:none}}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;
+    border:1px solid transparent;transition:.18s transform,.18s box-shadow;cursor:pointer
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,#f7d478,#e8a93a);color:#241a02;box-shadow:0 14px 30px -14px rgba(245,196,81,.8)}
+  .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.02);color:var(--txt)}
+  /* hero */
+  header.hero{position:relative;padding:76px 0 54px;overflow:hidden}
+  .blob{position:absolute;filter:blur(90px);opacity:.5;border-radius:50%;pointer-events:none}
+  .b1{width:420px;height:420px;background:#3b2a86;top:-140px;left:-80px}
+  .b2{width:380px;height:380px;background:#7a5a12;top:-60px;right:-120px}
+  .b3{width:320px;height:320px;background:#0e5b45;bottom:-160px;left:40%}
+  .hero .inner{position:relative;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);font-size:13px;color:var(--mut);margin-bottom:22px}
+  .pill b{color:var(--green)}
+  h1{font-size:clamp(34px,6vw,64px);line-height:1.15;margin:0 0 14px;font-weight:900;letter-spacing:-.5px}
+  h1 .grad{background:linear-gradient(120deg,#fff 10%,#f5c451 45%,#a78bfa 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:620px;margin:0 auto 28px;color:var(--mut);font-size:clamp(15px,2.2vw,18px)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:44px auto 0}
+  .stat{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);
+    border-radius:16px;padding:16px 10px}
+  .stat b{display:block;font-size:26px;font-weight:900;color:var(--gold)}
+  .stat span{font-size:13px;color:var(--mut)}
+  /* sections */
+  section{padding:56px 0}
+  .eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2px;margin-bottom:8px}
+  h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px;font-weight:900}
+  .lead{color:var(--mut);margin:0 0 28px;max-width:620px}
+  /* features */
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .feat .ic{font-size:22px;margin-bottom:10px}
+  .feat h3{margin:0 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--mut);font-size:14px}
+  /* commands */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+    font-size:13px;color:var(--mut);cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--txt);border-color:#2c3d5e}
+  .chip.on{background:linear-gradient(135deg,rgba(245,196,81,.18),rgba(124,92,255,.18));color:#fff;border-color:#3b4d70}
+  #q{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#080d18;color:var(--txt);font-family:inherit;font-size:14px}
+  #q:focus{outline:none;border-color:#3b4d70}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:.15s}
+  .cmd:hover{border-color:#31435f;transform:translateY(-1px)}
+  .cmd code{display:inline-block;direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:14px;
+    color:var(--gold);background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.18);
+    padding:1px 8px;border-radius:7px;margin-bottom:4px}
+  .cmd p{margin:0;font-size:13px;color:var(--mut)}
+  .empty{color:var(--mut);padding:20px 0}
+  /* steps */
+  .steps{display:grid;gap:12px;counter-reset:s}
+  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .step .n{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;
+    background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(124,92,255,.22));color:#fff;border:1px solid #2c3d5e}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .step p{margin:0;color:var(--mut);font-size:14px}
+  .step code{direction:ltr;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:6px;font-size:13px}
+  /* cta band */
+  .band{background:linear-gradient(135deg,rgba(245,196,81,.12),rgba(124,92,255,.14));border:1px solid #2b3a58;
+    border-radius:24px;padding:34px;text-align:center}
+  .band h2{margin-bottom:8px}
+  .band p{color:var(--mut);margin:0 0 20px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .muted{color:var(--mut)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap row">
+    <div class="brand"><span class="dot"></span> ✦ كريم اكس ✦</div>
+    <div class="links">
+      <a href="#features">المميزات</a>
+      <a href="#commands">الأوامر</a>
+      <a href="#link">إزاي تربطه</a>
+    </div>
+    <a class="btn btn-gold" href="http://87.106.100.187:8486" target="_blank" rel="noopener">افتح اللوحة</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap inner">
+    <div class="pill"><span>●</span> شغال ٢٤ ساعة على سيرفر مجاني · <b>مفيش فلوس ولا كارت</b></div>
+    <h1>بوتك على واتساب<br><span class="grad">✦ كريم اكس ✦</span></h1>
+    <p class="sub">83 أمر عربي جاهز: ذكاء اصطناعي، صور، ألعاب، معلومات، وأدوات.
+      تكتب الأمر في واتساب، والبوت يرد عليك في ثانية.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="http://87.106.100.187:8486" target="_blank" rel="noopener">افتح لوحة التحكم</a>
+      <a class="btn btn-ghost" href="#link">إزاي أربطه بتليفوني</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>83</b><span>أمر عربي</span></div>
+      <div class="stat"><b>10</b><span>قسم</span></div>
+      <div class="stat"><b>٠ جنيه</b><span>التكلفة</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">ليه كريم اكس</div>
+    <h2>كل حاجة في بوت واحد</h2>
+    <p class="lead">مبني لرقم واحد بس — رقمك — وبيشتغل من غير ما تسيب التليفون مفتوح.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic">⚡</div><h3>رد فوري</h3><p>الأوامر بتنفّذ في لحظة، من غير ما تفتح أي تطبيق تاني.</p></div>
+      <div class="feat"><div class="ic">🎨</div><h3>صور بالذكاء الاصطناعي</h3><p>اكتب وصف، وابعتهولك صورة. وكمان أنمي، ميمز، ولوجو.</p></div>
+      <div class="feat"><div class="ic">🕌</div><h3>مواقيت وقرآن</h3><p>مواعيد الصلاة، اتجاه القبلة، وآيات — لأي مدينة.</p></div>
+      <div class="feat"><div class="ic">🎮</div><h3>ألعاب</h3><p>تخمين كلمات، كويز، أرقام، وتحديات — تسلية وقت الملل.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3>لوحة محمية</h3><p>لوحة تحكم بكلمة سر: تشوف الحالة، تبعت رسالة، وتتحكم في الربط.</p></div>
+      <div class="feat"><div class="ic">💸</div><h3>مجاني بالكامل</h3><p>سيرفر مجاني دائم، ومن غير أي كارت بنكي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="commands">
+  <div class="wrap">
+    <div class="eyebrow">الأوامر</div>
+    <h2>83 أمر، 10 أقسام</h2>
+    <p class="lead">كل أمر بيبدأ بنقطة. اكتب <code style="direction:ltr">.اوامر</code> في واتساب وتطلعلك القائمة كلها.</p>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="دوّر على أمر… (مثال: صورة، صلاة، نكتة)">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div style="height:16px"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">مفيش أمر بالاسم ده — جرّب كلمة تانية.</div>
+  </div>
+</section>
+
+<section id="link">
+  <div class="wrap">
+    <div class="eyebrow">الربط</div>
+    <h2>إزاي تربط رقمك في ٥ خطوات</h2>
+    <p class="lead">مرة واحدة بس. بعدها البوت بيفضل مربوط لحد ما تشيله بنفسك.</p>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><div><h4>افتح اللوحة</h4><p>من زرار «افتح اللوحة» فوق، واكتب كلمة السر.</p></div></div>
+      <div class="step"><div class="n">٢</div><div><h4>اطلب كود ربط</h4><p>دوس «اطلب كود ربط» — هيطلعلك كود من ٨ حروف، صلاحيته دقايق قليلة.</p></div></div>
+      <div class="step"><div class="n">٣</div><div><h4>من واتساب</h4><p>على رقم البوت: الإعدادات ← الأجهزة المرتبطة ← ربط جهاز ← <b>الربط برقم الهاتف</b>.</p></div></div>
+      <div class="step"><div class="n">٤</div><div><h4>اكتب الكود</h4><p>اكتب الـ٨ حروف زي ما هما في اللوحة. أول ما يتم، اللوحة تقول «متصل ✓».</p></div></div>
+      <div class="step"><div class="n">٥</div><div><h4>جرّب</h4><p>من أي رقم تاني ابعت للرقم: <code>.اوامر</code></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <h2>جاهز تجربه؟</h2>
+      <p>اللوحة فيها حالة الاتصال، كود الربط، وزرار تبعت منه رسالة باسم البوت.</p>
+      <a class="btn btn-gold" href="http://87.106.100.187:8486" target="_blank" rel="noopener">افتح اللوحة</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>✦ كريم اكس ✦ — بوت واتساب شخصي</div>
+    <div>👑 المطور: كريم</div>
+  </div>
+</footer>
+
+<script>
+const GROUPS = [{"name": "ذكاء اصطناعي", "icon": "🧠", "cmds": [{"c": "ذكاء", "d": "سؤال مباشر للموديل"}, {"c": "اسأل", "d": "زي .ذكاء بالظبط"}, {"c": "ترجم", "d": "عربي ↔ إنجليزي"}, {"c": "لخص", "d": "تلخيص أي كلام في نقط"}, {"c": "اكتب", "d": "كتابة موضوع"}, {"c": "قصة", "d": "قصة قصيرة"}, {"c": "شعر", "d": "شعر عن موضوع"}, {"c": "كود", "d": "كود + شرح"}, {"c": "اشرح", "d": "شرح مبسط"}, {"c": "صحح", "d": "تصحيح لغوي"}, {"c": "فكرة", "d": "أفكار لمشروع أو موضوع"}]}, {"name": "بحث", "icon": "🔎", "cmds": [{"c": "بحث", "d": "بحث سريع على النت"}, {"c": "ويكي", "d": "ملخص من ويكيبيديا"}, {"c": "طقس", "d": "حالة الجو الآن"}, {"c": "يوتيوب", "d": "روابط بحث يوتيوب"}, {"c": "اغنية", "d": "بحث أغنية"}, {"c": "فيديو", "d": "بحث فيديو"}, {"c": "انمي", "d": "بيانات أنمي"}]}, {"name": "صور", "icon": "🎨", "cmds": [{"c": "صورة", "d": "صورة بالذكاء الاصطناعي من وصف"}, {"c": "صورةانمي", "d": "صورة أنمي"}, {"c": "خلفية", "d": "خلفية موبايل"}, {"c": "ميمز", "d": "ميم عشوائي"}, {"c": "لوجو", "d": "لوجو بالاسم"}, {"c": "qr", "d": "كود QR لأي كلام"}, {"c": "فن", "d": "لوحة من متحف"}, {"c": "كلب", "d": "صورة كلب"}, {"c": "قطة", "d": "صورة قطة"}]}, {"name": "إسلاميات", "icon": "🕌", "cmds": [{"c": "صلوات", "d": "مواعيد الصلاة لأي مدينة"}, {"c": "سورة", "d": "أول آيات أي سورة"}, {"c": "قبلة", "d": "اتجاه القبلة"}, {"c": "تسبيح", "d": "ذكر مع عدد"}, {"c": "اية", "d": "آية عشوائية"}, {"c": "اذكار", "d": "ذكر عشوائي"}, {"c": "دعاء", "d": "دعاء عشوائي"}]}, {"name": "معلومات وأسعار", "icon": "💵", "cmds": [{"c": "دولار", "d": "سعر الدولار بالجنيه"}, {"c": "عملة_رقمية", "d": "أسعار العملات الرقمية"}, {"c": "بوكيمون", "d": "بيانات بوكيمون + صورة"}, {"c": "كتاب", "d": "بحث عن كتاب"}, {"c": "فضاء", "d": "مكان محطة الفضاء"}, {"c": "شروق", "d": "مواعيد الشروق والغروب"}, {"c": "معلومة", "d": "معلومة سريعة"}]}, {"name": "لغة", "icon": "📚", "cmds": [{"c": "معنى", "d": "معنى كلمة إنجليزي + ترجمة"}, {"c": "قافية", "d": "قوافي كلمة"}, {"c": "مرادف", "d": "مرادفات كلمة"}]}, {"name": "ألعاب", "icon": "🎮", "cmds": [{"c": "كلمات", "d": "لعبة تخمين كلمة عربي"}, {"c": "حرف", "d": "تخمين حرف في اللعبة"}, {"c": "كويز", "d": "سؤال ثقافة عامة"}, {"c": "سؤال", "d": "سؤال عربي"}, {"c": "جاوب", "d": "إجابة أي لعبة"}, {"c": "رياضيات", "d": "عملية حسابية"}, {"c": "خمن", "d": "خمن رقم"}, {"c": "رقم", "d": "تخمينك في اللعبة"}, {"c": "حجر", "d": "حجر ورقة مقص"}, {"c": "نرد", "d": "رمي نرد"}, {"c": "عملة", "d": "ملك ولا كتابة"}, {"c": "حب", "d": "نسبة الحب بين اسمين"}, {"c": "حظ", "d": "حظك النهارده"}, {"c": "شخصيتي", "d": "تحليل شخصية"}, {"c": "اسم", "d": "اسم مستعار"}, {"c": "صراحة", "d": "سؤال صراحة"}, {"c": "لوخيروك", "d": "سؤال اختيار"}, {"c": "تحدي", "d": "تحدي عشوائي"}]}, {"name": "ضحك وحكم", "icon": "😄", "cmds": [{"c": "نكتة", "d": "نكتة مصرية"}, {"c": "حكمة", "d": "حكمة قصيرة"}, {"c": "اقتباس", "d": "اقتباس ملهم"}, {"c": "حكمة_عالمية", "d": "حكمة مترجمة"}, {"c": "نصيحة", "d": "نصيحة مترجمة"}, {"c": "تشاك", "d": "نكتة تشاك نوريس"}]}, {"name": "أدوات", "icon": "🛠️", "cmds": [{"c": "حاسبة", "d": "أي عملية حسابية"}, {"c": "عمر", "d": "عمرك من سنة الميلاد"}, {"c": "كلمةسر", "d": "باسورد عشوائي قوي"}, {"c": "وقت", "d": "الوقت الآن"}, {"c": "تاريخ", "d": "تاريخ اليوم"}, {"c": "عكس", "d": "عكس الكلام"}, {"c": "عد_حروف", "d": "عدد الحروف والكلمات"}, {"c": "عشوائي", "d": "رقم عشوائي في مدى"}, {"c": "خلط", "d": "خلط قائمة أسماء"}]}, {"name": "صاحب البوت", "icon": "👑", "cmds": [{"c": "حالة", "d": "حالة البوت والمطور"}, {"c": "سرعة", "d": "اختبار سرعة"}, {"c": "تشغيل", "d": "تشغيل البوت"}, {"c": "ايقاف", "d": "إيقاف البوت"}, {"c": "بريفكس", "d": "البريفكس الحالي"}, {"c": "اعادة", "d": "إعادة تشغيل"}]}];
+const chips = document.getElementById('chips');
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+let active = 'الكل';
+
+function chip(name){
+  const b = document.createElement('button');
+  b.className = 'chip' + (active === name ? ' on' : '');
+  b.textContent = name;
+  b.onclick = () => { active = name; render(); };
+  return b;
+}
+function render(){
+  chips.innerHTML = '';
+  chips.appendChild(chip('الكل'));
+  GROUPS.forEach(g => chips.appendChild(chip(g.name)));
+  const term = q.value.trim();
+  const items = [];
+  GROUPS.forEach(g => {
+    if (active !== 'الكل' && active !== g.name) return;
+    g.cmds.forEach(c => {
+      if (term && !(c.c + ' ' + c.d + ' ' + g.name).includes(term)) return;
+      items.push({ ...c, icon: g.icon, group: g.name });
+    });
+  });
+  grid.innerHTML = items.map(c => `
+    <div class="cmd">
+      <code>.${c.c}</code>
+      <p>${c.icon} ${c.d}</p>
+    </div>`).join('');
+  document.getElementById('empty').style.display = items.length ? 'none' : 'block';
+}
+q.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
